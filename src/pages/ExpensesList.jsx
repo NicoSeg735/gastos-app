@@ -4,15 +4,18 @@ import ExpenseModal from "../components/expenses/ExpenseModal";
 import ConfirmDeleteModal from "../components/expenses/ConfirmDeleteModal";
 import { useExpenses } from "../contexts/Expenses/useExpenses";
 import { useQueryParams } from "../hooks/useQueryParams";
+import Pagination from "../components/Pagination";
 
 export default function ExpensesList() {
-  const { expenses, addExpense, deleteExpense } = useExpenses();
+  const { getPaginatedExpenses, addExpense, deleteExpense } = useExpenses();
   const { getParam, setParam } = useQueryParams();
   const [showModal, setShowModal] = useState(false);
   const [deleteId, setDeleteId] = useState(null);
 
   const search = getParam("search");
   const category = getParam("category");
+  const page = Number(getParam("page") || 1);
+  const pageSize = Number(getParam("pageSize") || 3);
 
   const handleSearch = (e) => {
     setParam("search", e.target.value);
@@ -28,10 +31,11 @@ export default function ExpensesList() {
     setShowModal(false);
   };
 
-  const filtered = expenses.filter((e) => {
-    const matchesSearch = e.title.toLowerCase().includes(search.toLowerCase());
-    const matchesCategory = category ? e.category === category : true;
-    return matchesSearch && matchesCategory;
+  const { items, totalPages, page: currentPage } = getPaginatedExpenses({
+    search,
+    category,
+    page,
+    pageSize,
   });
 
   return (
@@ -57,13 +61,19 @@ export default function ExpensesList() {
         </button>
       </div>
 
-      {filtered.map((expense) => (
+      {items.map((expense) => (
         <ExpenseCard
           key={expense.id}
           expense={expense}
           onDelete={(id) => setDeleteId(id)}
         />
       ))}
+
+      <Pagination
+        currentPage={currentPage}
+        totalPages={totalPages}
+        onPageChange={(p) => setParam("page", String(p))}
+      />
 
       <ExpenseModal
         show={showModal}

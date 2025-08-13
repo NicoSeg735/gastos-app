@@ -11,7 +11,7 @@ export default function RutasProtegidas({ children }) {
     return (
       <>
         <header className="d-flex justify-content-between align-items-center gap-2 mb-3">
-          <h1>Todo List</h1>
+          <h1>App de gastos</h1>
           <button onClick={() => logout()} className="btn btn-danger btn-sm">Cerrar Sesión</button>
         </header>
         {children}

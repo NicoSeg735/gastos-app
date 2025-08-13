@@ -18,9 +18,28 @@ export function ExpensesProvider({ children }) {
 
   const getExpense = (id) => expenses.find((e) => e.id === id);
 
+  const getPaginatedExpenses = ({ search = "", category = "", page = 1, pageSize = 10 } = {}) => {
+    const normalizedSearch = String(search || "").toLowerCase();
+    const normalizedCategory = String(category || "");
+
+    const filtered = expenses.filter((e) => {
+      const matchesSearch = e.title.toLowerCase().includes(normalizedSearch);
+      const matchesCategory = normalizedCategory ? e.category === normalizedCategory : true;
+      return matchesSearch && matchesCategory;
+    });
+
+    const total = filtered.length;
+    const totalPages = Math.max(1, Math.ceil(total / pageSize));
+    const currentPage = Math.min(Math.max(1, page), totalPages);
+    const startIndex = (currentPage - 1) * pageSize;
+    const items = filtered.slice(startIndex, startIndex + pageSize);
+
+    return { items, total, totalPages, page: currentPage, pageSize };
+  };
+
   return (
     <ExpensesContext.Provider
-      value={{ expenses, addExpense, updateExpense, deleteExpense, getExpense }}
+      value={{ expenses, addExpense, updateExpense, deleteExpense, getExpense, getPaginatedExpenses }}
     >
       {children}
     </ExpensesContext.Provider>

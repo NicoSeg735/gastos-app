@@ -1,24 +1,39 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import ExpenseCard from "../components/expenses/ExpenseCard";
 import ExpenseModal from "../components/expenses/ExpenseModal";
 import ConfirmDeleteModal from "../components/expenses/ConfirmDeleteModal";
 import { useExpenses } from "../contexts/Expenses/useExpenses";
 import { useQueryParams } from "../hooks/useQueryParams";
 import Pagination from "../components/Pagination";
+import { useDebounce } from "../../utils/useDebounce";
 
 export default function ExpensesList() {
   const { getPaginatedExpenses, addExpense, deleteExpense } = useExpenses();
   const { getParam, setParam } = useQueryParams();
   const [showModal, setShowModal] = useState(false);
   const [deleteId, setDeleteId] = useState(null);
+  const [searchInput, setSearchInput] = useState("");
 
   const search = getParam("search");
   const category = getParam("category");
   const page = Number(getParam("page") || 1);
   const pageSize = Number(getParam("pageSize") || 3);
 
+  const debouncedSearch = useDebounce(searchInput, 1000);
+
+  useEffect(() => {
+    const initialSearch = getParam("search") || "";
+    setSearchInput(initialSearch);
+  }, [getParam]);
+
+  useEffect(() => {
+    if (debouncedSearch !== search) {
+      setParam("search", debouncedSearch);
+    }
+  }, [debouncedSearch, search, setParam]);
+
   const handleSearch = (e) => {
-    setParam("search", e.target.value);
+    setSearchInput(e.target.value);
   };
 
   const handleCategory = (e) => {
@@ -45,7 +60,7 @@ export default function ExpensesList() {
           type="text"
           className="form-control"
           placeholder="Search"
-          value={search}
+          value={searchInput}
           onChange={handleSearch}
         />
         <select className="form-select" value={category} onChange={handleCategory}>

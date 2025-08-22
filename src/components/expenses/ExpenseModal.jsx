@@ -13,6 +13,10 @@ export default function ExpenseModal({ show, onClose, onSubmit }) {
       className="modal d-block"
       tabIndex="-1"
       onClick={handleBackdrop}
+      style={{
+        backgroundColor: 'rgba(0, 0, 0, 0.5)',
+        backdropFilter: 'blur(2px)'
+      }}
     >
       <div className="modal-dialog">
         <div className="modal-content">

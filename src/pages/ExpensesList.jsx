@@ -5,7 +5,7 @@ import ConfirmDeleteModal from "../components/expenses/ConfirmDeleteModal";
 import { useExpenses } from "../contexts/Expenses/useExpenses";
 import { useQueryParams } from "../hooks/useQueryParams";
 import Pagination from "../components/Pagination";
-import { useDebounce } from "../../utils/useDebounce";
+import { useDebounce } from "../utils/useDebounce";
 
 export default function ExpensesList() {
   const { getPaginatedExpenses, addExpense, deleteExpense } = useExpenses();
@@ -40,10 +40,13 @@ export default function ExpensesList() {
     setParam("category", e.target.value);
   };
 
-  const handleAdd = (data) => {
+  const handleAdd = (data, options = {}) => {
     const newExpense = { ...data, id: crypto.randomUUID() };
     addExpense(newExpense);
-    setShowModal(false);
+    
+    if (options.shouldClose !== false) {
+      setShowModal(false);
+    }
   };
 
   const { items, totalPages, page: currentPage } = getPaginatedExpenses({
@@ -52,6 +55,13 @@ export default function ExpensesList() {
     page,
     pageSize,
   });
+
+  const handleClearFilters = () => {
+    setParam("search", "");
+    setParam("category", "");
+    setParam("page", "1");
+    setSearchInput("");
+  };
 
   return (
     <div>
@@ -73,6 +83,12 @@ export default function ExpensesList() {
         </select>
         <button className="btn btn-primary" onClick={() => setShowModal(true)}>
           Nuevo gasto
+        </button>
+        <button
+          className="btn btn-danger"
+          onClick={handleClearFilters}
+        >
+          Borrar filtros
         </button>
       </div>
 

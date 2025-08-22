@@ -6,7 +6,16 @@ export default function ConfirmDeleteModal({ show, onConfirm, onCancel }) {
   };
 
   return (
-    <div id="delete-modal" className="modal d-block" tabIndex="-1" onClick={handleBackdrop}>
+    <div 
+      id="delete-modal" 
+      className="modal d-block" 
+      tabIndex="-1" 
+      onClick={handleBackdrop}
+      style={{
+        backgroundColor: 'rgba(0, 0, 0, 0.5)',
+        backdropFilter: 'blur(2px)'
+      }}
+    >
       <div className="modal-dialog">
         <div className="modal-content">
           <div className="modal-header">

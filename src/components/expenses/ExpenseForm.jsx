@@ -15,6 +15,25 @@ const DEFAULT_VALUES = {
   date: "",
 };
 
+const validateDate = z.string()
+  .min(1, "La fecha es obligatoria")
+  .regex(/^\d{2}\/\d{2}\/\d{4}$/, "La fecha debe tener el formato DD/MM/YYYY")
+  .refine((dateStr) => {
+    const parts = dateStr.split("/");
+    if (parts.length !== 3) return false;
+    
+    const day = parseInt(parts[0], 10);
+    const month = parseInt(parts[1], 10);
+    const year = parseInt(parts[2], 10);
+    
+    if (day < 1 || day > 31 || month < 1 || month > 12 || year < 1900 || year > 2100) {
+      return false;
+    }
+    
+    const date = new Date(year, month - 1, day);
+    return date.getDate() === day && date.getMonth() === month - 1 && date.getFullYear() === year;
+  }, "La fecha ingresada no es válida")
+
 const expenseSchema = z.object({
     title: z.string().min(4, 'El título debe tener al menos 4 caracteres'),
     category: z
@@ -26,24 +45,7 @@ const expenseSchema = z.object({
       (v) => (typeof v === "string" && v.trim() === "" ? undefined : v),
       z.string().max(500, "La descripción es demasiado larga").optional()
     ),
-    date: z.string()
-      .min(1, "La fecha es obligatoria")
-      .regex(/^\d{2}\/\d{2}\/\d{4}$/, "La fecha debe tener el formato DD/MM/YYYY")
-      .refine((dateStr) => {
-        const parts = dateStr.split("/");
-        if (parts.length !== 3) return false;
-        
-        const day = parseInt(parts[0], 10);
-        const month = parseInt(parts[1], 10);
-        const year = parseInt(parts[2], 10);
-        
-        if (day < 1 || day > 31 || month < 1 || month > 12 || year < 1900 || year > 2100) {
-          return false;
-        }
-        
-        const date = new Date(year, month - 1, day);
-        return date.getDate() === day && date.getMonth() === month - 1 && date.getFullYear() === year;
-      }, "La fecha ingresada no es válida"),
+    date: validateDate,
   });
 
 export default function ExpenseForm({ initialData = {}, onSubmit, readOnly = false }) {
@@ -54,7 +56,7 @@ export default function ExpenseForm({ initialData = {}, onSubmit, readOnly = fal
     control,
     handleSubmit,
     reset,
-    formState: { errors }
+    formState: { errors },
   } = useForm({
     resolver: zodResolver(expenseSchema),
     defaultValues: { ...DEFAULT_VALUES, ...initialData },

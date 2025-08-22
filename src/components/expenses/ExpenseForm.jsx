@@ -16,12 +16,12 @@ export default function ExpenseForm({ initialData = {}, onSubmit, readOnly = fal
     title: z.string().min(4, 'El título debe tener al menos 4 caracteres'),
     category: z
       .enum(["Food", "Transport", "Health", "Education", "Other"], {
-        errorMap: () => ({ message: "Category is required" }),
+        errorMap: () => ({ message: "La categoría es obligatoria" }),
       }),
-    amount: z.coerce.number({ invalid_type_error: "Amount must be a number" }).positive("Amount must be greater than 0"),
+    amount: z.coerce.number({ invalid_type_error: "El monto debe ser un número" }).positive("El monto debe ser mayor que 0"),
     description: z.preprocess(
       (v) => (typeof v === "string" && v.trim() === "" ? undefined : v),
-      z.string().max(500, "Description is too long").optional()
+      z.string().max(500, "La descripción es demasiado larga").optional()
     ),
   });
 
@@ -51,7 +51,7 @@ export default function ExpenseForm({ initialData = {}, onSubmit, readOnly = fal
   return (
     <form onSubmit={handleSubmit} className="vstack gap-3" noValidate>
       <div>
-        <label className="form-label" htmlFor="title">Title</label>
+        <label className="form-label" htmlFor="title">Título</label>
         <input
           id="title"
           name="title"
@@ -64,7 +64,7 @@ export default function ExpenseForm({ initialData = {}, onSubmit, readOnly = fal
         {errors.title && <div className="invalid-feedback">{errors.title}</div>}
       </div>
       <div>
-        <label className="form-label" htmlFor="category">Category</label>
+        <label className="form-label" htmlFor="category">Categoría</label>
         <select
           id="category"
           name="category"
@@ -73,17 +73,17 @@ export default function ExpenseForm({ initialData = {}, onSubmit, readOnly = fal
           onChange={handleChange}
           disabled={readOnly}
         >
-          <option value="">Select category</option>
-          <option value="Food">Food</option>
-          <option value="Transport">Transport</option>
-          <option value="Health">Health</option>
-          <option value="Education">Education</option>
-          <option value="Other">Other</option>
+          <option value="">Selecciona una categoría</option>
+          <option value="Food">Comida</option>
+          <option value="Transport">Transporte</option>
+          <option value="Health">Salud</option>
+          <option value="Education">Educación</option>
+          <option value="Other">Otro</option>
         </select>
         {errors.category && <div className="invalid-feedback">{errors.category}</div>}
       </div>
       <div>
-        <label className="form-label" htmlFor="amount">Amount</label>
+        <label className="form-label" htmlFor="amount">Monto</label>
         <input
           id="amount"
           name="amount"
@@ -97,7 +97,7 @@ export default function ExpenseForm({ initialData = {}, onSubmit, readOnly = fal
         {errors.amount && <div className="invalid-feedback">{errors.amount}</div>}
       </div>
       <div>
-        <label className="form-label" htmlFor="description">Description</label>
+        <label className="form-label" htmlFor="description">Descripción</label>
         <textarea
           id="description"
           name="description"
@@ -111,7 +111,7 @@ export default function ExpenseForm({ initialData = {}, onSubmit, readOnly = fal
       </div>
       {!readOnly && (
         <div className="d-flex justify-content-end">
-          <button type="submit" className="btn btn-primary">Save</button>
+          <button type="submit" className="btn btn-primary">Guardar</button>
         </div>
       )}
     </form>

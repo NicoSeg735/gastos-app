@@ -20,7 +20,7 @@ export default function Pagination({ currentPage, totalPages, onPageChange }) {
   if (totalPages <= 1) return null;
 
   return (
-    <nav aria-label="Pagination">
+    <nav aria-label="Paginación">
       <ul className="pagination">
         <li className={`page-item ${canGoPrev ? "" : "disabled"}`}>
           <button
@@ -37,7 +37,7 @@ export default function Pagination({ currentPage, totalPages, onPageChange }) {
             onClick={() => canGoPrev && onPageChange(currentPage - 1)}
             disabled={!canGoPrev}
           >
-            Prev
+            Anterior
           </button>
         </li>
 
@@ -67,7 +67,7 @@ export default function Pagination({ currentPage, totalPages, onPageChange }) {
             onClick={() => canGoNext && onPageChange(currentPage + 1)}
             disabled={!canGoNext}
           >
-            Next
+            Siguiente
           </button>
         </li>
         <li className={`page-item ${canGoNext ? "" : "disabled"}`}>

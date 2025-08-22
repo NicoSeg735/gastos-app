@@ -59,20 +59,20 @@ export default function ExpensesList() {
         <input
           type="text"
           className="form-control"
-          placeholder="Search"
+          placeholder="Buscar"
           value={searchInput}
           onChange={handleSearch}
         />
         <select className="form-select" value={category} onChange={handleCategory}>
-          <option value="">All</option>
-          <option value="Food">Food</option>
-          <option value="Transport">Transport</option>
-          <option value="Health">Health</option>
-          <option value="Education">Education</option>
-          <option value="Other">Other</option>
+          <option value="">Todas</option>
+          <option value="Food">Comida</option>
+          <option value="Transport">Transporte</option>
+          <option value="Health">Salud</option>
+          <option value="Education">Educación</option>
+          <option value="Other">Otro</option>
         </select>
         <button className="btn btn-primary" onClick={() => setShowModal(true)}>
-          New expense
+          Nuevo gasto
         </button>
       </div>
 

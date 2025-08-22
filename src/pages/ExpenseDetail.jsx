@@ -10,7 +10,7 @@ export default function ExpenseDetail() {
   const edit = searchParams.get("edit") === "true";
 
   const expense = getExpense(id);
-  if (!expense) return <p>Expense not found</p>;
+  if (!expense) return <p>Gasto no encontrado</p>;
 
   const handleSubmit = (data) => {
     updateExpense(id, data);
